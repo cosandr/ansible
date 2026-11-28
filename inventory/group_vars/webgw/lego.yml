@@ -31,7 +31,7 @@ lego_accounts:
 
 lego_env:
   desec:
-    DESEC_TOKEN: "{{ (lookup('community.general.passwordstore', 'desec_tokens') | from_yaml).lego_webgw }}"
+    DESEC_TOKEN: "{{ (lookup('community.general.passwordstore', 'desec_tokens', returnall=true) | from_yaml).lego_webgw }}"
     DESEC_POLLING_INTERVAL: "30"
     DESEC_PROPAGATION_TIMEOUT: "600"
 
