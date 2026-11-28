@@ -8,6 +8,7 @@ server:
   log_level: {{ loki_log_level }}
 
 common:
+  instance_addr: 127.0.0.1
   path_prefix: {{ loki_workdir }}
   storage:
     filesystem:
