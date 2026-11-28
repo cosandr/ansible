@@ -6,6 +6,10 @@ server:
   grpc_listen_address: {{ __loki_grpc_address }}
   grpc_listen_port: {{ __loki_grpc_port }}
   log_level: {{ loki_log_level }}
+{% if loki_http_tls_config | length > 0 %}
+  http_tls_config:
+    {{ loki_http_tls_config | to_nice_yaml(indent=2) | indent(4) }}
+{% endif %}
 
 common:
   instance_addr: 127.0.0.1

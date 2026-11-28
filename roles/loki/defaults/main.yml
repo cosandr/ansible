@@ -6,6 +6,7 @@ loki_log_level: "warn"
 loki_http_listen_address: "0.0.0.0:3100"
 __loki_http_address: "{{ loki_http_listen_address.split(':')[0] }}"
 __loki_http_port: "{{ loki_http_listen_address.split(':')[1] }}"
+loki_http_tls_config: {}
 
 loki_grpc_listen_address: "127.0.0.1:9095"
 __loki_grpc_address: "{{ loki_grpc_listen_address.split(':')[0] }}"
