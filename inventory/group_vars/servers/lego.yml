@@ -1,0 +1,24 @@
+---
+
+# renovate: datasource=github-releases depName=go-acme/lego
+lego_version: "v5.6.0"
+
+lego_challenges:
+  desec:
+    dns:
+      provider: "desec"
+      envFile: "/etc/lego/env.d/desec"
+      resolvers:
+        - ns1.desec.io:53
+        - ns2.desec.org:53
+
+lego_accounts:
+  main:
+    email: "{{ email | default(my_email_alt) }}"
+    acceptsTermsOfService: true
+
+lego_extra_config:
+  networkStack: ipv4only
+  log:
+    level: info
+    format: json

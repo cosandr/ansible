@@ -26,7 +26,50 @@
 
 - name: Setup Loki
   hosts: loki
+  pre_tasks:
+    # Creates /etc/nginx too
+    - name: Include nginx_pre role
+      ansible.builtin.include_role:
+        name: nginx_pre
+        apply:
+          tags: ["nginx"]
+      tags: ["nginx"]
+
+    - name: Configure loki-writers
+      community.general.htpasswd:
+        path: /etc/nginx/loki-writers.htpasswd
+        name: "{{ item.key }}"
+        password: "{{ item.value }}"
+        owner: root
+        group: www-data
+        mode: "0640"
+      loop: "{{ loki_writer_passwords | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+      tags: ["nginx"]
+
+    - name: Configure loki-readers
+      community.general.htpasswd:
+        path: /etc/nginx/loki-readers.htpasswd
+        name: "{{ item.key }}"
+        password: "{{ item.value }}"
+        owner: root
+        group: www-data
+        mode: "0640"
+      loop: "{{ loki_reader_passwords | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+      tags: ["nginx"]
   roles:
+    - role: lego
+      tags: ["lego"]
+
+    - role: nginx
+      tags: ["nginx"]
+
+    - role: nginx_hardening
+      tags: ["nginx", "harden"]
+
     - role: loki
       tags: ["loki"]
 

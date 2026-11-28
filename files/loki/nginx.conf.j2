@@ -1,0 +1,74 @@
+{{ ansible_managed | comment }}
+server {
+    listen {{ nginx_listen_v4 }}:80 default_server;
+    server_name _;
+    return 444;
+}
+
+server {
+    listen {{ nginx_listen_v4 }}:443 ssl default_server;
+    http2 on;
+    server_name _;
+    ssl_reject_handshake on;
+}
+
+server {
+    listen {{ nginx_listen_v4 }}:80;
+    server_name {{ loki_host }};
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen {{ nginx_listen_v4 }}:443 ssl;
+    http2 on;
+    server_name {{ loki_host }};
+
+    ssl_certificate /etc/lego/certificates/loki.crt;
+    ssl_certificate_key /etc/lego/certificates/loki.key;
+
+    access_log {{ nginx_sites_logs }}/access-{{ loki_host }}.log {{ nginx_access_log_options }};
+    error_log {{ nginx_sites_logs }}/error-{{ loki_host }}.log {{ nginx_error_log_options }};
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_connect_timeout 10s;
+    proxy_read_timeout 1800s;
+
+    # Blackbox exporter
+    location = /ready {
+        proxy_pass http://127.0.0.1:3100;
+    }
+
+    # Prometheus
+    location = /metrics {
+{% for a in node_exporter_allow_ips %}
+        allow {{ a }};
+{% endfor %}
+        deny all;
+        proxy_pass http://127.0.0.1:3100;
+    }
+
+    location = /loki/api/v1/push {
+        auth_basic "Loki write";
+        auth_basic_user_file /etc/nginx/loki-writers.htpasswd;
+        client_max_body_size 20m;
+        proxy_pass http://127.0.0.1:3100;
+    }
+
+    # nobody should reach these through the proxy
+    location ~ ^/(loki/api/v1/delete|flush|ingester/|api/prom/push) {
+        return 403;
+    }
+
+    # everything else: read credentials
+    location / {
+        auth_basic "Loki read";
+        auth_basic_user_file /etc/nginx/loki-readers.htpasswd;
+        proxy_pass http://127.0.0.1:3100;
+    }
+}

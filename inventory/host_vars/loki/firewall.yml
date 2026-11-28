@@ -6,34 +6,29 @@ firewalld_zones:
   - name: public
     interfaces: "{{ host_nic_names }}"
 
-  - name: internal
-    sources:
-      - "{{ all_net.vm.cidr }}"
-      - "{{ all_net.mt.cidr }}"
-      - "{{ all_net.mgmt.cidr }}"
-      - "{{ hostvars['drepi'].ansible_host }}"
-      - "{{ hostvars['ha'].ansible_host }}"
-
 firewalld_services:
   - name: cockpit
     zone: public
     state: absent
 
-  - name: cockpit
-    zone: internal
-    state: absent
-
-  - name: samba-client
-    zone: internal
-    state: absent
-
   - name: samba-client
     zone: public
     state: absent
 
-firewall_rules:
-  - port: "{{ node_exporter_port }}"
+  - name: http
+    zone: public
+
+  - name: https
+    zone: public
+
+  # TODO: Remove after all use nginx
+  # Also delete internal zone
+  - name: http
     zone: internal
 
-  - port: 3100
+  - name: https
     zone: internal
+
+firewall_rules:
+  - port: "{{ node_exporter_port }}"
+    sources: "{{ node_exporter_allow_ips }}"

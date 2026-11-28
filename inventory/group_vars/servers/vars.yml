@@ -38,6 +38,9 @@ gitlab_registry_basename: "registry.{{ domains['dv'] }}"
 gitlab_external_url: "https://gitlab.{{ domains['dv'] }}"
 gitlab_registry_external_url: "https://{{ gitlab_registry_basename }}"
 pg_host: "pg.{{ domains['hb'] }}"
+loki_host: "loki.{{ domains['hb'] }}"
+loki_writer_passwords: "{{ vault_loki_writer_passwords }}"
+loki_reader_passwords: "{{ vault_loki_reader_passwords }}"
 
 my_user_pass: "{{ vault_my_user_pass }}"
 

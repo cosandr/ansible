@@ -211,8 +211,9 @@ __extra_prometheus_scrape_configs:
         labels: "{{ hostvars['theia'].prometheus_node_labels }}"
 
   - job_name: 'loki'
+    scheme: https
     static_configs:
-      - targets: ["{{ hostvars['loki'].ansible_host }}:3100"]
+      - targets: ["{{ loki_host }}"]
         labels: "{{ hostvars['loki'].prometheus_node_labels }}"
 
   - job_name: "elastic"

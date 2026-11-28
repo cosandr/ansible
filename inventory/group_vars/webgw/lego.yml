@@ -1,7 +1,5 @@
 ---
 
-# renovate: datasource=github-releases depName=go-acme/lego
-lego_version: "v5.6.0"
 lego_certificates: >-
   {%- set tmp = {} -%}
   {%- for k, v in domains.items() -%}
@@ -14,20 +12,6 @@ lego_certificates: >-
   }) -}}
   {%- endfor -%}
   {{ tmp }}
-
-lego_challenges:
-  desec:
-    dns:
-      provider: "desec"
-      envFile: "/etc/lego/env.d/desec"
-      resolvers:
-        - ns1.desec.io:53
-        - ns2.desec.org:53
-
-lego_accounts:
-  main:
-    email: "{{ email | default(my_email_alt) }}"
-    acceptsTermsOfService: true
 
 lego_env:
   desec:
@@ -42,9 +26,3 @@ __group_lego_deploy_hooks:
       systemctl restart nginx
 
 lego_deploy_hooks: "{{ (__group_lego_deploy_hooks | default([])) + (__host_lego_deploy_hooks | default([])) }}"
-
-lego_extra_config:
-  networkStack: ipv4only
-  log:
-    level: info
-    format: json

@@ -1,0 +1,12 @@
+---
+
+nginx_listen_v4: "{{ ansible_host }}"
+
+nginx_harden_bind_ports: [80, 443]
+nginx_harden_paths:
+  - path: /etc/lego/certificates
+
+nginx_vhosts:
+  - filename: loki.conf
+    server_name: "{{ inventory_hostname }}"
+    template: "{{ repo_base_dir }}/files/{{ inventory_hostname }}/nginx.conf.j2"

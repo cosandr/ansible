@@ -1,0 +1,21 @@
+---
+
+deb_packages:
+  - python3-passlib
+  - gnupg2
+  - apparmor-utils
+  - auditd
+
+mt_dns_entries:
+  - name: "{{ loki_host }}"
+    address: "{{ ansible_host }}"
+
+prometheus_blackbox_http_targets:
+  - "https://{{ loki_host }}/ready"
+
+promtail_clients:
+  - url: "http://localhost:3100/loki/api/v1/push"
+    external_labels: "{{ promtail_external_labels }}"
+
+__promtail_scrape_configs_2:
+  - "{{ __promtail_scrape_config_map['nginx'] }}"

@@ -1,6 +1,7 @@
 ---
 # renovate: datasource=github-releases depName=grafana/loki
 loki_version: "3.7.10"
+loki_http_listen_address: "127.0.0.1:3100"
 
 loki_alertmanager_url: "http://{{ hostvars['prom01'].ansible_host }}:{{ hostvars['prom01'].alertmanager_port }}/"
 loki_alert_rules_files:

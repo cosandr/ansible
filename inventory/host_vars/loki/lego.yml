@@ -1,0 +1,19 @@
+---
+
+lego_certificates:
+  loki:
+    challenge: desec
+    account: main
+    domains: ["{{ loki_host }}"]
+
+lego_env:
+  desec:
+    DESEC_TOKEN: "{{ (lookup('community.general.passwordstore', 'desec_tokens', returnall=true) | from_yaml).lego_loki }}"
+    DESEC_POLLING_INTERVAL: "30"
+    DESEC_PROPAGATION_TIMEOUT: "600"
+
+lego_deploy_hooks:
+  - name: sudo-restart-nginx
+    content: |
+      #!/bin/sh
+      systemctl restart nginx
