@@ -48,11 +48,6 @@
         fail2ban_ignoreip: "{{ (__f2b_extra_ignore + hostvars['laptop'].wireguard_mt_allowed_ips) | flatten }}"
       tags: ["fail2ban"]
 
-    - name: Include common tasks
-      ansible.builtin.include_tasks:
-        file: ../tasks/common_servers.yml
-      tags: ["always"]
-
     - name: Create /etc/ssl/localcerts
       ansible.builtin.file:
         path: /etc/ssl/localcerts
@@ -92,10 +87,6 @@
       when:
         - ownca_cert_list is defined
         - "'generate' in ansible_run_tags"
-
-    - role: wireguard
-      when: wireguard_addresses is defined
-      tags: ["wireguard"]
 
     - role: fail2ban
       tags: ["fail2ban"]

@@ -2,7 +2,7 @@
 ---
 
 - name: Run common tasks
-  hosts: nspawn
+  hosts: servers, !syno, !udr7
   gather_facts: true
   pre_tasks:
     - name: Include common tasks
@@ -15,7 +15,14 @@
         name: "chrony-wait.service"
         state: stopped
         enabled: false
+      when: "'nspawn' in group_names"
       tags: ["chrony"]
+
+- name: Import Docker playbook
+  ansible.builtin.import_playbook: docker.yml
+
+- name: Import Gitlab playbook
+  ansible.builtin.import_playbook: gitlab.yml
 
 - name: Setup Loki
   hosts: loki
@@ -35,3 +42,12 @@
 
     - role: nextcloud_exporter
       tags: ["nextcloud-exporter"]
+
+- name: Import rpi playbook
+  ansible.builtin.import_playbook: rpi.yml
+
+- name: Import webgw playbook
+  ansible.builtin.import_playbook: webgw.yml
+
+- name: Import KVM HV playbook
+  ansible.builtin.import_playbook: kvm-hypervisors.yml

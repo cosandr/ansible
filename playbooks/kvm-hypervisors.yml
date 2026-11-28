@@ -66,11 +66,6 @@
     - role: cadvisor
       tags: ["cadvisor"]
   tasks:
-    - name: Include common tasks
-      ansible.builtin.include_tasks:
-        file: ../tasks/common_servers.yml
-      tags: ["always"]
-
     - name: Check if RTC is using local time
       ansible.builtin.command:
         cmd: timedatectl show -p LocalRTC

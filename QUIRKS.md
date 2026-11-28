@@ -39,7 +39,7 @@ apt autoremove -y
 # comment out ansible_ssh_host first
 ./playbooks/webgw.yml -l cloudgw -t user
 ./playbooks/webgw.yml -l cloudgw -t networkd
-./playbooks/common-all.yml -t wireguard -l cloudgw
+./playbooks/provision.yml -t wireguard -l cloudgw
 ./playbooks/webgw.yml -l cloudgw -t firewall
 ./playbooks/webgw.yml -l cloudgw -t sshd
 # add back ansible_ssh_host

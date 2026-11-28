@@ -227,3 +227,19 @@
       tags: ["crowdsec"]
   tags: ["crowdsec"]
   when: crowdsec_installed | default(false)
+
+- name: Setup Borg
+  ansible.builtin.include_role:
+    name: borg
+    apply:
+      tags: ["borg"]
+  tags: ["borg"]
+  when: borg_backups | default([]) | length > 0 or borg_server | default(false)
+
+- name: Setup WireGuard
+  ansible.builtin.include_role:
+    name: wireguard
+    apply:
+      tags: ["wireguard"]
+  tags: ["wireguard"]
+  when: wireguard_unmanaged_peers | default([]) | length > 0
