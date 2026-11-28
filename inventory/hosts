@@ -4,7 +4,7 @@ localgw     ansible_host="10.0.10.64"
 docker      ansible_host="10.0.10.88"
 gitlab      ansible_host="10.0.10.90"
 gitrun01    ansible_host="10.0.10.92"
-loki01      ansible_host="10.0.10.96"
+loki        ansible_host="10.0.10.96"
 nextcloud01 ansible_host="10.0.10.104"
 gitos       ansible_host="10.0.10.106"
 prom01      ansible_host="10.0.10.108"
@@ -92,8 +92,10 @@ gitrun
 host_net=vm
 ansible_group_priority=2
 
+[nspawn]
+loki host_subnet=loki host_num=0
+
 [nspawn:children]
-loki
 nextcloud
 prom
 
@@ -141,12 +143,6 @@ prom01 host_num=0
 [prom:vars]
 host_subnet=prom
 ansible_group_priority=10
-
-[loki]
-loki01 host_num=0
-
-[loki:vars]
-host_subnet=loki
 
 [webgw]
 cloudgw host_wg_num=0
