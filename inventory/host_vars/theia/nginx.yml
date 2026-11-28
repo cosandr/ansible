@@ -5,6 +5,8 @@ nginx_ports:
   www: 8013
 
 nginx_harden_bind_ports: [80, 8013]
+# Affects containers (nspawn) as well
+nginx_harden_aa: false
 nginx_harden_paths:
   - path: /var/www
   - path: /run/php/php-fpm.sock

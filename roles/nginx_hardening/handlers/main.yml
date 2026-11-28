@@ -6,6 +6,12 @@
 - name: Reload nginx appamor profile # noqa no-changed-when
   ansible.builtin.command:
     cmd: apparmor_parser -r /etc/apparmor.d/usr.sbin.nginx
+  when: ansible_facts.apparmor.status == "enabled"
+
+- name: Disable nginx appamor profile # noqa no-changed-when
+  ansible.builtin.shell:
+    cmd: echo -n /usr/sbin/nginx > /sys/kernel/security/apparmor/.remove
+  when: ansible_facts.apparmor.status == "enabled"
 
 - name: Restart nginx
   ansible.builtin.systemd:

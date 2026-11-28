@@ -2,3 +2,4 @@
 
 nginx_harden_paths: []
 nginx_harden_bind_ports: []
+nginx_harden_aa: true
