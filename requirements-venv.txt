@@ -1,4 +1,4 @@
-ansible==14.7.0
+ansible==15.0.0
 ansible-lint==26.11.1
 molecule==26.11.1 # https://github.com/ansible/molecule/releases
 molecule-plugins[podman]==26.11.0 # https://github.com/ansible-community/molecule-plugins/releases
