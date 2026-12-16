@@ -15,7 +15,7 @@ config_paths:
   hub_dir: /etc/crowdsec/hub/
   index_path: /etc/crowdsec/hub/.index.json
   notification_dir: /etc/crowdsec/notifications/
-  plugin_dir: /usr/lib64/crowdsec/plugins/
+  plugin_dir: /usr/lib/crowdsec/plugins/
 crowdsec_service:
   #console_context_path: /etc/crowdsec/console/context.yaml
   acquisition_path: /etc/crowdsec/acquis.yaml
@@ -39,7 +39,7 @@ db_config:
     max_age: 7d
 plugin_config:
   user: nobody # plugin process would be ran on behalf of this user
-  group: nobody # plugin process would be ran on behalf of this group
+  group: nogroup # plugin process would be ran on behalf of this group
 api:
   client:
     insecure_skip_verify: false
@@ -62,3 +62,7 @@ prometheus:
   level: full
   listen_addr: "{{ crowdsec_prometheus_listen_addr }}"
   listen_port: {{ crowdsec_prometheus_listen_port }}
+pprof:
+  enabled: true
+  listen_addr: 127.0.0.1
+  listen_port: 6092
