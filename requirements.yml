@@ -6,22 +6,22 @@ collections:
   - name: ansible.utils
     version: '6.1.1'
   - name: community.docker
-    version: '5.4.1'
+    version: '5.4.2'
   - name: community.general
     version: '14.1.0'
   - name: community.routeros
-    version: '3.24.0'
+    version: '3.24.1'
   - name: community.libvirt
     version: '2.4.0'
   # https://github.com/hifis-net/ansible-collection-toolkit
   - name: hifis.toolkit
-    version: '7.1.0'
+    version: '7.3.0'
 
 roles:
   # https://www.jeffgeerling.com/blog/2023/ansible-galaxy-error-unable-compare-role-versions
   - name: geerlingguy.docker
     src: https://github.com/geerlingguy/ansible-role-docker.git
-    version: 8.0.0
+    version: 8.0.1
 
   - name: geerlingguy.gitlab
     src: https://github.com/geerlingguy/ansible-role-gitlab.git
