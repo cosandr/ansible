@@ -1,7 +1,7 @@
 ---
 
 # renovate: datasource=github-releases depName=go-acme/lego
-lego_version: "v5.10.2"
+lego_version: "v5.10.3"
 
 lego_challenges:
   desec:
