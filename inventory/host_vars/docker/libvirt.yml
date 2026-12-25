@@ -1,7 +1,7 @@
 ---
 
 vm_cpus: 16
-vm_mem: 32768
+vm_mem: 49152
 
 vm_root_size: "150G"
 

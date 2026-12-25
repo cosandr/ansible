@@ -39,3 +39,6 @@ mt_dns_entries:
   - name: "crowdsec.{{ domains['hb'] }}"
     cname: "{{ docker_dns_name }}"
     ttl: 5m
+  - name: "llama.{{ domains['hb'] }}"
+    cname: "{{ docker_dns_name }}"
+    ttl: 5m
