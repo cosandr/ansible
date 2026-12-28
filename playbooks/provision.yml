@@ -94,3 +94,6 @@
 
 - name: Import KVM HV playbook
   ansible.builtin.import_playbook: kvm-hypervisors.yml
+
+- name: Import aic playbook
+  ansible.builtin.import_playbook: aic.yml

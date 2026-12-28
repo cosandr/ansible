@@ -1,0 +1,39 @@
+---
+
+vm_cpus: 4
+vm_mem: 4096
+
+vm_root_size: "100G"
+
+deb_packages:
+  - apparmor-utils
+  - auditd
+  - build-essential
+  - ca-certificates
+  - curl
+  - git
+  - gnupg2
+  - jq
+  - libbz2-dev
+  - libffi-dev
+  - liblzma-dev
+  - libncursesw5-dev
+  - libreadline-dev
+  - libsqlite3-dev
+  - libssh-dev
+  - libssl-dev
+  - libxml2-dev
+  - libxmlsec1-dev
+  - libzstd-dev
+  - make
+  - netcat-openbsd
+  - openssl
+  - p7zip-full
+  - python3-debian
+  - python3-venv
+  - shellcheck
+  - ssh
+  - tk-dev
+  - tmux
+  - xz-utils
+  - zlib1g-dev

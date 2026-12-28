@@ -21,6 +21,7 @@ deck        ansible_host="10.0.50.150"
 haze        ansible_host="10.0.55.75"
 tapo-lr     ansible_host="10.0.55.76"
 haze2       ansible_host="10.0.55.77"
+aic         ansible_host="10.0.55.78"
 rb5009      ansible_host="10.0.100.1"   wireguard_ip="10.4.20.1"
 crs226      ansible_host="10.0.100.2"
 crs305      ansible_host="10.0.100.4"
@@ -84,6 +85,7 @@ gitlab host_subnet=gitlab host_num=0
 localgw host_subnet=localgw host_num=0
 unifios host_net=mgmt host_subnet=unifios host_num=0
 gitos host_subnet=gitos host_num=0
+aic host_net=public host_num=14
 
 [libvirt:children]
 gitrun

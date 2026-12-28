@@ -1,0 +1,141 @@
+#!/usr/bin/env -S ansible-playbook
+---
+
+- name: Setup AI control
+  hosts: aic
+  tasks:
+    - name: Setup rootless podman
+      ansible.builtin.copy:
+        content: |
+          andrei:100000:65536
+        dest: "{{ item }}"
+        owner: root
+        group: root
+        mode: "0644"
+      loop:
+        - "/etc/subuid"
+        - "/etc/subgid"
+      tags: ["podman"]
+
+    - name: Install podman packages
+      ansible.builtin.package:
+        name:
+          - fuse-overlayfs
+          - podman
+          - python3-podman
+        state: present
+      tags: ["podman"]
+
+    - name: Create my user
+      ansible.builtin.user:
+        name: "{{ my_user }}"
+        password: "{{ my_user_pass }}"
+        create_home: true
+        groups:
+          - sudo
+        append: true
+        uid: 1000
+        shell: /bin/bash
+      tags: ["user"]
+
+    - name: Configure user SSH keys
+      ansible.posix.authorized_key:
+        user: "{{ my_user }}"
+        key: "{{ ssh_authorized_keys | join('\n') }}"
+        state: present
+        exclusive: true
+      tags: ["user", "ssh"]
+
+    - name: Install pyenv  # noqa
+      become: true
+      become_user: "{{ my_user }}"
+      ansible.builtin.shell:
+        cmd: >-
+          set -euo pipefail;
+          curl -fsSL https://pyenv.run | bash
+        creates: "/home/andrei/.pyenv/bin/pyenv"
+      tags: ["pyenv"]
+
+    - name: Setup bashrc
+      ansible.builtin.blockinfile:
+        path: /home/andrei/.bashrc
+        marker: "# {mark} ansible"
+        block: |
+          export PYENV_ROOT="$HOME/.pyenv"
+          [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+          eval "$(pyenv init - bash)"
+          alias ll='ls -l'
+          alias tmux-ssh-sock='eval $(tmux showenv -s SSH_AUTH_SOCK)'
+      tags: ["bash"]
+
+    - name: Install opencode  # noqa
+      become: true
+      become_user: "{{ my_user }}"
+      ansible.builtin.shell:
+        cmd: >-
+          set -euo pipefail;
+          curl -fsSL https://opencode.ai/v2/install | bash
+        creates: "/home/andrei/.opencode/bin/opencode"
+      tags: ["opencode"]
+
+    - name: Setup opencode system prompt
+      ansible.builtin.copy:
+        dest: /home/andrei/.opencode/system-instruction.md
+        owner: andrei
+        group: andrei
+        mode: "0644"
+        content: |
+          You are running in a VM with restricted local network access.
+          You do not have the sudo password, do not attempt to become root.
+          You do not have docker, but rootless podman is usable instead.
+          Do not write outside of your temporary directory in plan mode.
+          You have pyenv available, use it instead of the system Python.
+          If a .python-version file is present in the current directory, it means Python is expected to be run using pyenv-virtualenv. Check the README.md for instructions on how to set it up.
+          You are mostly expected to run unattended.
+      tags: ["opencode"]
+
+    - name: Setup qwen key
+      ansible.builtin.copy:
+        dest: /home/andrei/.qwen-key
+        owner: andrei
+        group: andrei
+        mode: "0600"
+        content: "{{ hostvars['prom01'].vault_llama_qwen_token }}"
+      tags: ["opencode"]
+
+    - name: Configure opencode
+      ansible.builtin.copy:
+        dest: /home/andrei/.config/opencode/opencode.json
+        owner: andrei
+        group: andrei
+        mode: "0600"
+        content: |
+          {
+            "$schema": "https://opencode.ai/config.json",
+            "model": "llamacpp/qwen4-35b-a3b",
+            "instructions": [
+              "~/.opencode/system-instruction.md"
+            ],
+            "providers": {
+              "llamacpp": {
+                "package": "@opencode/ai/providers/openai-compatible",
+                "settings": {
+                  "baseURL": "https://llama.{{ domains['hb'] }}/qwen/v1",
+                  "apiKey": "{file:~/.qwen-key}"
+                },
+                "models": {
+                  "qwen4-35b-a3b": { "limit": { "context": 262144, "output": 8192 } }
+                }
+              }
+            }
+          }
+      tags: ["opencode"]
+
+    - name: Configure tmux
+      ansible.builtin.get_url:
+        url: "https://raw.githubusercontent.com/cosandr/dotfiles/master/dot_tmux.conf"
+        dest: /home/andrei/.tmux.conf
+        owner: andrei
+        group: andrei
+        mode: "0644"
+      tags: ["tmux"]
