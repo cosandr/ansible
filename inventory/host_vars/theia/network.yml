@@ -5,15 +5,3 @@ __host_ips_1:
 
 __bond0_primary_iface: "enp1s0"
 __bond0_backup_iface: "enp35s0"
-
-host_bridge_config:
-  mgmt:
-    route:
-      Metric: 1024
-  general:
-    dns: true
-    route:
-      Metric: 512
-      Scope: global
-
-# TODO: ip route add 10.4.20.91/32 via 10.0.10.1 dev VM

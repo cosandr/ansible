@@ -4,8 +4,7 @@
 # https://serverfault.com/questions/1106863/bridge-on-a-bonded-interface-with-systemd-networkd
 # https://www.reddit.com/r/linux/comments/30hk8e/creating_a_bridge_for_virtual_machines_using/
 
-host_exclude_nets:
-  - public
+host_exclude_nets: []
 
 resolv_config: |
   nameserver {{ hostvars['rb5009'].host_ips[host_net] }}
@@ -13,9 +12,13 @@ resolv_config: |
 
 host_bridge_config:
   mgmt:
+    route:
+      Metric: 1024
+  general:
     dns: true
     route:
       Metric: 512
+      Scope: global
 
 __networkd_vlan_netdevs: >-
   {%- set tmp = {} -%}
