@@ -40,6 +40,7 @@ __mt_firewall_subnet_lists:
   - "{{ subnets.vm.gitlab | andrei.utils.items2dictlist('address', list='www', comment='vm-gitlab') }}"
   - "{{ subnets.vm.localgw | andrei.utils.items2dictlist('address', list='allow-www', comment='vm-localgw') }}"
   - "{{ subnets.vm.localgw | andrei.utils.items2dictlist('address', list='webservers', comment='vm-localgw') }}"
+  - "{{ subnets.vm.localgw | andrei.utils.items2dictlist('address', list='gitlab-proxies', comment='vm-localgw') }}"
   - "{{ subnets.vm.loki | andrei.utils.items2dictlist('address', list='loki', comment='vm-loki') }}"
   - "{{ subnets.vm.nextcloud | andrei.utils.items2dictlist('address', list='www', comment='vm-nextcloud') }}"
   - "{{ subnets.vm.prom | andrei.utils.items2dictlist('address', list='allow-lan', comment='vm-prom') }}"
