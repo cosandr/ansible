@@ -139,3 +139,52 @@
         group: andrei
         mode: "0644"
       tags: ["tmux"]
+
+    - name: Install GH CLI GPG key
+      ansible.builtin.get_url:
+        url: "https://cli.github.com/packages/githubcli-archive-keyring.gpg"
+        dest: /etc/apt/keyrings/githubcli-archive-keyring.gpg
+        owner: root
+        group: root
+        mode: "0644"
+      tags: ["gh"]
+
+    - name: Add GH CLI repo
+      ansible.builtin.deb822_repository:
+        name: github-cli
+        types: deb
+        uris: https://cli.github.com/packages
+        suites: stable
+        components: main
+        architectures: amd64
+        signed_by: /etc/apt/keyrings/githubcli-archive-keyring.gpg
+        state: present
+      tags: ["gh"]
+
+    - name: Install GH CLI
+      ansible.builtin.apt:
+        name:
+          - gh
+        state: present
+        update_cache: true
+      tags: ["gh"]
+
+    - name: Check gh auth status
+      become: true
+      become_user: "{{ my_user }}"
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      ansible.builtin.command:
+        cmd: "gh auth status"
+      register: gh_auth_status
+      tags: ["gh"]
+
+    - name: Login to gh CLI with token  # noqa no-changed-when
+      become: true
+      become_user: "{{ my_user }}"
+      ansible.builtin.command:
+        cmd: "gh auth login --with-token"
+        stdin: "{{ lookup('community.general.passwordstore', 'ansible/aic_gh_token') }}"
+      when: gh_auth_status.rc != 0
+      tags: ["gh"]
