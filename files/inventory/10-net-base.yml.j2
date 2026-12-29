@@ -17,7 +17,6 @@ home_net:
 {% endif %}
     vlan: 50
     mt_lists: [LAN, NOSEC]
-    upnp: true
   public:
 {% if 'cidr' in supernets %}
     cidr: "{{ supernets.cidr | ansible.utils.ipsubnet(24, 55) }}"
@@ -27,7 +26,6 @@ home_net:
 {% endif %}
     vlan: 55
     mt_lists: [LAN, NOSEC]
-    upnp: true
 
 internal_net:
   mgmt:
