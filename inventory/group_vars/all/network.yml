@@ -74,6 +74,7 @@ internal_net:
 wg_net:
   mt:
     cidr: 10.4.20.0/24
+    cidr6: fd00:4:20::/64
     domain: mt.{{ domains['hb'] }}
 
 subnets:

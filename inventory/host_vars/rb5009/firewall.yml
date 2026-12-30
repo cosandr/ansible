@@ -156,7 +156,8 @@ mt_firewall_mangle_ipv6:
 mt_firewall_nat_ipv6:
   - chain: srcnat
     action: masquerade
-    out-interface: WG1
+    in-interface: WG1
+    out-interface-list: WAN
 
 # https://help.mikrotik.com/docs/display/ROS/Building+Advanced+Firewall#BuildingAdvancedFirewall-IPv6AddressLists
 __mt_firewall_address_lists_ipv6_manual:

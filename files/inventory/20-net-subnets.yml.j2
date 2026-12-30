@@ -12,7 +12,7 @@ __subnet_overrides:
   "_r40": 28,
   "clients": 26,
 } %}
-  mt: {{ all_net.mt | andrei.utils.subnets_from_map(__subnet_map, v6_size=80) }}
+  mt: {{ all_net.mt | andrei.utils.subnets_from_map(__subnet_map) }}
 
 __subnet_extensions:
 {% set __subnet_map = {
