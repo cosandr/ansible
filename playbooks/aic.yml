@@ -124,7 +124,7 @@
                   "apiKey": "{file:~/.qwen-key}"
                 },
                 "models": {
-                  "qwen4-35b-a3b": { "limit": { "context": 262144, "output": 8192 } }
+                  "qwen4-35b-a3b": { "limit": { "context": 262144, "output": 65536 } }
                 }
               }
             }
