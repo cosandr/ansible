@@ -43,6 +43,11 @@ __mt_wg_peers_auto: >-
       | default(hostvars[h].wireguard_addresses | ansible.utils.ipaddr('address') | ansible.utils.ipaddr('host'))
       | flatten | join(',')
   }) -}}
+  {%- if hostvars[h].mt_wg_client_allowed_addresses | default([]) | length > 0 -%}
+  {{- tmp_dict.update({
+    "client-allowed-address": hostvars[h].mt_wg_client_allowed_addresses | flatten | join(',')
+  }) -}}
+  {%- endif -%}
   {{- tmp.append(tmp_dict) -}}
   {%- endfor -%}
   {{ tmp }}

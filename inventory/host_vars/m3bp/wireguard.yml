@@ -10,6 +10,9 @@ wireguard_addresses:
 
 mt_wg_allowed_addresses:
   - "{{ wireguard_addresses[0] | ansible.utils.ipaddr('address') | ansible.utils.ipaddr('host') }}"
+
+mt_wg_client_allowed_addresses:
+  - "0.0.0.0/0"
   - "::/0"
 
 wireguard_dns_list:
