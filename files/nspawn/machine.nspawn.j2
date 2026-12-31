@@ -4,13 +4,16 @@ Hostname={{ inventory_hostname }}
 LinkJournal=no
 PrivateUsers={{ 'pick' if nspawn_unprivileged else 'no' }}
 
-{% if nspawn_bind_mounts | length > 0 %}
+{% if nspawn_bind_mounts | length > 0 or nspawn_bind_ro_mounts | length > 0 %}
 [Files]
 {% if nspawn_unprivileged %}
 PrivateUsersOwnership={{ nspawn_private_ownership }}
 {% endif %}
 {% for item in nspawn_bind_mounts %}
 Bind={{ item }}
+{% endfor %}
+{% for item in nspawn_bind_ro_mounts %}
+BindReadOnly={{ item }}
 {% endfor %}
 {% endif %}
 
