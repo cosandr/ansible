@@ -8,6 +8,7 @@ loki        ansible_host="10.0.10.96"
 nextcloud01 ansible_host="10.0.10.104"
 gitos       ansible_host="10.0.10.106"
 prom01      ansible_host="10.0.10.108"
+plex        ansible_host="10.0.10.110"
 desktop     ansible_host="10.0.50.64"
 laptop      ansible_host="10.0.50.65"   wireguard_ip="10.4.20.65"
 m3bp        ansible_host="10.0.50.66"   wireguard_ip="10.4.20.66"
@@ -96,6 +97,7 @@ ansible_group_priority=2
 
 [nspawn]
 loki host_subnet=loki host_num=0
+plex host_subnet=plex host_num=0
 
 [nspawn:children]
 nextcloud

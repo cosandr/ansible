@@ -86,6 +86,44 @@
     - role: nextcloud_exporter
       tags: ["nextcloud-exporter"]
 
+- name: Setup Plex
+  hosts: plex
+  gather_facts: true
+  tasks:
+    - name: Download Plex signing key
+      ansible.builtin.get_url:
+        url: https://downloads.plex.tv/plex-keys/PlexSign.v2.key
+        dest: /etc/apt/keyrings/plexmediaserver.v2.asc
+        owner: root
+        group: root
+        mode: "0644"
+      tags: ["plex"]
+
+    - name: Add Plex repository
+      ansible.builtin.deb822_repository:
+        name: plex
+        types: deb
+        uris: https://repo.plex.tv/deb/
+        suites: public
+        components: main
+        architectures: amd64
+        signed_by: /etc/apt/keyrings/plexmediaserver.v2.asc
+      tags: ["plex"]
+
+    - name: Install Plex
+      ansible.builtin.apt:
+        name: plexmediaserver
+        state: present
+        update_cache: true
+      tags: ["plex"]
+
+    - name: Enable and start plex
+      ansible.builtin.systemd:
+        name: plexmediaserver
+        enabled: true
+        state: started
+      tags: ["plex"]
+
 - name: Import rpi playbook
   ansible.builtin.import_playbook: rpi.yml
 

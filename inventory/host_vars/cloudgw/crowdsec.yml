@@ -3,7 +3,7 @@
 crowdsec_firewall_bouncer_installed: true
 crowdsec_machines: >-
   {%- set tmp = [] -%}
-  {%- for h in groups['servers'] if hostvars[h].crowdsec_installed | default(false) -%}
+  {%- for h in groups['servers'] if hostvars[h].crowdsec_installed | default(false) and (not hostvars[h].crowdsec_api_server_enable or h == inventory_hostname) -%}
   {{- tmp.append({"name": hostvars[h].crowdsec_local_api_credentials.login, "password": hostvars[h].crowdsec_local_api_credentials.password}) -}}
   {%- endfor -%}
   {{- tmp.append(

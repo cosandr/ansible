@@ -1,0 +1,42 @@
+---
+
+nspawn_cpus: 4
+nspawn_mem: 6144
+
+nspawn_bind_ro_mounts:
+  - /mnt/nvme/media:/tank/media:norbind,idmap
+
+firewall_rules:
+  - port: "{{ crowdsec_prometheus_listen_port }}"
+    sources: "{{ node_exporter_allow_ips }}"
+
+  - port: 32400
+    sources: "{{ [all_net.general.cidr, all_net.vm.cidr] + subnets.mt.trusted }}"
+
+mt_dns_entries:
+  - name: "plex.{{ domains['hb'] }}"
+    address: "{{ ansible_host }}"
+
+# Don't install postfix, no need to send emails
+postfix_main_config: []
+
+# Local crowdsec, not exposed to the internet
+crowdsec_installed: true
+crowdsec_firewall_bouncer_installed: true
+crowdsec_api_server_enable: true
+crowdsec_local_api_credentials:
+  url: "http://localhost:8080"
+  login: "{{ inventory_hostname }}"
+  password: "{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_letters', 'digits'], length=24, seed=inventory_hostname ~ vault_crowdsec_lapi_seed) }}"
+crowdsec_machines:
+  - name: "{{ crowdsec_local_api_credentials.login }}"
+    password: "{{ crowdsec_local_api_credentials.password }}"
+crowdsec_collections:
+  - andrebrait/plex
+crowdsec_acquis_d:
+  - name: plex
+    content: |
+      filenames:
+        - "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Logs/Plex Media Server.log"
+      labels:
+        type: plex
